@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>MedCapture Pro | Technical Documentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sidebar-width: 280px;
+            --header-height: 60px;
+            --bg-dark: #0f172a;
+            --bg-darker: #0a0f1a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #273449;
+            --bg-code: #1a2332;
+            --accent: #3b82f6;
+            --accent-light: #60a5fa;
+            --accent-green: #22c55e;
+            --accent-purple: #a855f7;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-cyan: #06b6d4;
+            --text-white: #f8fafc;
+            --text-gray: #94a3b8;
+            --text-muted: #64748b;
+            --border: #334155;
+            --border-light: #475569;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ========== LAYOUT ========== */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ========== SIDEBAR ========== */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--bg-darker);
+            border-right: 1px solid var(--border);
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            overflow-y: auto;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-purple) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+
+        .logo-version {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 16px 12px;
+            overflow-y: auto;
+        }
+
+        .nav-group {
+            margin-bottom: 24px;
+        }
+
+        .nav-group-title {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-muted);
+            padding: 0 12px;
+            margin-bottom: 8px;
+        }
+
+        .nav-list {
+            list-style: none;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item a:hover {
+            background: var(--bg-card);
+            color: var(--text-white);
+        }
+
+        .nav-item a.active {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-light);
+        }
+
+        .nav-icon {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+        }
+
+        .content-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 48px 60px;
+        }
+
+        /* ========== TYPOGRAPHY ========== */
+        h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--text-white);
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text-white);
+            margin: 56px 0 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            letter-spacing: -0.3px;
+        }
+
+        h2:first-of-type {
+            margin-top: 40px;
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-white);
+            margin: 36px 0 16px;
+        }
+
+        h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--accent-light);
+            margin: 24px 0 12px;
+        }
+
+        p {
+            color: var(--text-gray);
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+
+        .lead {
+            font-size: 18px;
+            color: var(--text-gray);
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+
+        strong {
+            color: var(--text-white);
+            font-weight: 600;
+        }
+
+        /* ========== LISTS ========== */
+        ul, ol {
+            margin: 16px 0;
+            padding-left: 24px;
+            color: var(--text-gray);
+        }
+
+        li {
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        li::marker {
+            color: var(--accent);
+        }
+
+        /* ========== CODE ========== */
+        code {
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            background: var(--bg-code);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: var(--accent-cyan);
+            border: 1px solid var(--border);
+        }
+
+        pre {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px 24px;
+            overflow-x: auto;
+            margin: 16px 0 24px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            border: none;
+            color: var(--text-gray);
+        }
+
+        .sql-keyword { color: var(--accent-purple); font-weight: 500; }
+        .sql-type { color: var(--accent-cyan); }
+        .sql-string { color: var(--accent-green); }
+        .sql-comment { color: var(--text-muted); font-style: italic; }
+
+        /* ========== TABLES ========== */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 16px 0 24px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--bg-card);
+            font-weight: 600;
+            color: var(--text-white);
+            white-space: nowrap;
+        }
+
+        td {
+            color: var(--text-gray);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        /* ========== CARDS ========== */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* ========== BADGES ========== */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-red { background: rgba(239, 68, 68, 0.15); color: var(--accent-red); }
+        .badge-purple { background: rgba(168, 85, 247, 0.15); color: var(--accent-purple); }
+        .badge-blue { background: rgba(59, 130, 246, 0.15); color: var(--accent); }
+        .badge-green { background: rgba(34, 197, 94, 0.15); color: var(--accent-green); }
+
+        /* ========== ARCHITECTURE DIAGRAM ========== */
+        .arch-diagram {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 20px 0 28px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            line-height: 1.4;
+            overflow-x: auto;
+            white-space: pre;
+            color: var(--text-gray);
+        }
+
+        /* ========== API ENDPOINTS ========== */
+        .api-endpoint {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin: 16px 0;
+            overflow: hidden;
+        }
+
+        .api-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            background: var(--bg-code);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .api-method {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .method-get { background: rgba(34, 197, 94, 0.2); color: var(--accent-green); }
+        .method-post { background: rgba(59, 130, 246, 0.2); color: var(--accent); }
+        .method-put { background: rgba(245, 158, 11, 0.2); color: var(--accent-orange); }
+        .method-delete { background: rgba(239, 68, 68, 0.2); color: var(--accent-red); }
+
+        .api-path {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--text-white);
+        }
+
+        .api-body {
+            padding: 16px 20px;
+        }
+
+        /* ========== PHASE CARDS ========== */
+        .phase-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            position: relative;
+            border-left: 4px solid var(--accent);
+        }
+
+        .phase-card.phase-1 { border-left-color: var(--accent-green); }
+        .phase-card.phase-2 { border-left-color: var(--accent); }
+        .phase-card.phase-3 { border-left-color: var(--accent-purple); }
+        .phase-card.phase-4 { border-left-color: var(--accent-orange); }
+
+        .phase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .phase-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+
+        .phase-duration {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        /* ========== COST SUMMARY ========== */
+        .cost-total {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 10px;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            font-weight: 600;
+        }
+
+        .cost-total span:last-child {
+            color: var(--accent-green);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .total-box {
+            background: var(--bg-card);
+            border: 2px solid var(--accent-green);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+            margin: 32px 0;
+        }
+
+        .total-amount {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--accent-green);
+            margin-bottom: 8px;
+        }
+
+        .total-label {
+            font-size: 16px;
+            color: var(--text-gray);
+        }
+
+        /* ========== USER STORY ========== */
+        .user-story {
+            background: var(--bg-card);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 10px 10px 0;
+            padding: 16px 20px;
+            margin: 16px 0;
+        }
+
+        .user-story-id {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .user-story-text {
+            font-style: italic;
+            color: var(--text-gray);
+            margin-bottom: 10px;
+        }
+
+        /* ========== CALLOUT ========== */
+        .callout {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 20px 0;
+        }
+
+        .callout.success {
+            background: rgba(34, 197, 94, 0.1);
+            border-color: rgba(34, 197, 94, 0.3);
+        }
+
+        .callout-title {
+            font-weight: 600;
+            color: var(--text-white);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ========== SECTION ========== */
+        section {
+            scroll-margin-top: 24px;
+        }
+
+        /* ========== GRID ========== */
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            margin-top: 64px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1200px) {
+            .content-wrapper {
+                padding: 40px;
+            }
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .content-wrapper {
+                padding: 24px;
+            }
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+            h1 { font-size: 28px; }
+            h2 { font-size: 22px; }
+        }
+
+        /* Mobile menu toggle */
+        .mobile-header {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: var(--bg-darker);
+            border-bottom: 1px solid var(--border);
+            padding: 0 20px;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 99;
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        @media (max-width: 900px) {
+            .mobile-header {
+                display: flex;
+            }
+            .main-content {
+                padding-top: 60px;
+            }
+        }
+
+        /* Smooth scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--border-light);
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        <span style="font-weight: 600;">MedCapture Pro Docs</span>
+        <span></span>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="#" class="logo">
+                    <div class="logo-icon">📋</div>
+                    <div>
+                        <div class="logo-text">MedCapture Pro</div>
+                        <div class="logo-version">Technical Docs v1.0</div>
+                    </div>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-group">
+                    <div class="nav-group-title">Overview</div>
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="#summary" class="active"><span class="nav-icon">📄</span>Executive Summary</a></li>
+                        <li class="nav-item"><a href="#vision"><span class="nav-icon">🎯</span>Product Vision</a></li>
+                    </ul>
+                </div>
+                <div class="nav-group">
+                    <div class="nav-group-title">Requirements</div>
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="#brd"><span class="nav-icon">📊</span>Business Requirements</a></li>
+                        <li class="nav-item"><a href="#prd"><span class="nav-icon">📝</span>Product Requirements</a></li>
+                        <li class="nav-item"><a href="#stories"><span class="nav-icon">👤</span>User Stories</a></li>
+                    </ul>
+                </div>
+                <div class="nav-group">
+                    <div class="nav-group-title">Architecture</div>
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="#architecture"><span class="nav-icon">🏗️</span>System Architecture</a></li>
+                        <li class="nav-item"><a href="#database"><span class="nav-icon">🗄️</span>Database Design</a></li>
+                        <li class="nav-item"><a href="#api"><span class="nav-icon">🔌</span>API Design</a></li>
+                        <li class="nav-item"><a href="#security"><span class="nav-icon">🔒</span>Security & HIPAA</a></li>
+                    </ul>
+                </div>
+                <div class="nav-group">
+                    <div class="nav-group-title">Integrations</div>
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="#meditech"><span class="nav-icon">🏥</span>Meditech</a></li>
+                        <li class="nav-item"><a href="#cerner"><span class="nav-icon">🏥</span>Cerner / Oracle</a></li>
+                        <li class="nav-item"><a href="#hl7"><span class="nav-icon">📨</span>HL7 & FHIR Specs</a></li>
+                    </ul>
+                </div>
+                <div class="nav-group">
+                    <div class="nav-group-title">Implementation</div>
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="#stack"><span class="nav-icon">⚙️</span>Tech Stack</a></li>
+                        <li class="nav-item"><a href="#phases"><span class="nav-icon">📅</span>Dev Phases</a></li>
+                        <li class="nav-item"><a href="#costs"><span class="nav-icon">💰</span>Infrastructure Costs</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-wrapper">
+
+                <!-- Executive Summary -->
+                <section id="summary">
+                    <h1>MedCapture Pro</h1>
+                    <p class="lead">Enterprise Healthcare Charge Capture Platform — Complete Technical Documentation for Multi-Tenant SaaS with Meditech & Cerner EHR Integration</p>
+
+                    <div class="card-grid">
+                        <div class="stat-card">
+                            <div class="stat-value">$75M</div>
+                            <div class="stat-label">Ingenious Med Revenue</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">32%</div>
+                            <div class="stat-label">Target EHR Market</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">$30K</div>
+                            <div class="stat-label">Revenue/Physician/Yr</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">13-15x</div>
+                            <div class="stat-label">Customer ROI</div>
+                        </div>
+                    </div>
+
+                    <h3>Document Scope</h3>
+                    <ul>
+                        <li><strong>Business Requirements Document (BRD)</strong> — Objectives, stakeholders, success metrics</li>
+                        <li><strong>Product Requirements Document (PRD)</strong> — Features, user stories, acceptance criteria</li>
+                        <li><strong>Technical Architecture</strong> — System design, microservices, data flow</li>
+                        <li><strong>Database Design</strong> — Complete PostgreSQL schemas with multi-tenancy</li>
+                        <li><strong>API Specifications</strong> — RESTful endpoints, FHIR resources, HL7 messages</li>
+                        <li><strong>EHR Integration Specs</strong> — Detailed Meditech and Cerner integration patterns</li>
+                        <li><strong>Infrastructure Costs</strong> — AWS costs for solo development (no hiring)</li>
+                    </ul>
+                </section>
+
+                <!-- Product Vision -->
+                <section id="vision">
+                    <h2>Product Vision</h2>
+
+                    <h3>Problem Statement</h3>
+                    <p>Hospital-based physicians lose significant revenue due to missed charges, coding errors, and inefficient charge capture workflows. Current solutions are expensive, poorly integrated with EHRs, and lack modern mobile-first experiences.</p>
+
+                    <h3>Solution</h3>
+                    <p>MedCapture Pro is a cloud-native, multi-tenant SaaS platform enabling physicians to capture charges at the point of care with AI-powered coding assistance, real-time EHR integration, and comprehensive analytics.</p>
+
+                    <h3>Target Users</h3>
+                    <div class="grid-3">
+                        <div class="card">
+                            <h4 style="margin-top: 0;">Hospitalists</h4>
+                            <p style="margin: 0; font-size: 14px;">High-volume inpatient rounding, multiple facilities, need mobile census management</p>
+                        </div>
+                        <div class="card">
+                            <h4 style="margin-top: 0;">Emergency Physicians</h4>
+                            <p style="margin: 0; font-size: 14px;">Fast-paced environment, complex coding, need quick charge entry</p>
+                        </div>
+                        <div class="card">
+                            <h4 style="margin-top: 0;">Intensivists</h4>
+                            <p style="margin: 0; font-size: 14px;">High-acuity patients, procedure-heavy, bundled charges</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Business Requirements -->
+                <section id="brd">
+                    <h2>Business Requirements Document (BRD)</h2>
+
+                    <h3>Business Objectives</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Objective</th>
+                                    <th>Metric</th>
+                                    <th>Target</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Increase physician revenue capture</td>
+                                    <td>Revenue per provider/year</td>
+                                    <td>+$25,000 - $35,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Reduce charge lag</td>
+                                    <td>Days from service to submission</td>
+                                    <td>&lt; 2 days</td>
+                                </tr>
+                                <tr>
+                                    <td>Improve coding accuracy</td>
+                                    <td>First-pass claim acceptance</td>
+                                    <td>&gt; 95%</td>
+                                </tr>
+                                <tr>
+                                    <td>Decrease missed charges</td>
+                                    <td>Charge capture rate</td>
+                                    <td>&gt; 98%</td>
+                                </tr>
+                                <tr>
+                                    <td>Reduce denial rate</td>
+                                    <td>Claim denial percentage</td>
+                                    <td>&lt; 3%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Stakeholders</h3>
+                    <div class="grid-2">
+                        <div class="card">
+                            <h4 style="margin-top: 0;">Primary Stakeholders</h4>
+                            <ul style="margin: 0;">
+                                <li><strong>Physicians</strong> — End users capturing charges</li>
+                                <li><strong>Practice Administrators</strong> — Manage providers, view analytics</li>
+                                <li><strong>Billing Staff</strong> — Review, approve, submit claims</li>
+                                <li><strong>Health System IT</strong> — EHR integration, security</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4 style="margin-top: 0;">Secondary Stakeholders</h4>
+                            <ul style="margin: 0;">
+                                <li><strong>Compliance Officers</strong> — Audit trails, HIPAA</li>
+                                <li><strong>Revenue Cycle Leaders</strong> — ROI, benchmarking</li>
+                                <li><strong>Payers</strong> — Claims submission</li>
+                                <li><strong>Patients</strong> — Accurate billing</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3>Business Rules</h3>
+                    <ol>
+                        <li><strong>BR-001:</strong> All charges must be associated with a valid patient encounter from the EHR</li>
+                        <li><strong>BR-002:</strong> CPT codes must have at least one linked ICD-10 diagnosis code</li>
+                        <li><strong>BR-003:</strong> E/M level must match documented complexity (MDM or time-based)</li>
+                        <li><strong>BR-004:</strong> Charges cannot be submitted without provider attestation</li>
+                        <li><strong>BR-005:</strong> All PHI access must be logged with user, timestamp, and action</li>
+                        <li><strong>BR-006:</strong> Charges older than 72 hours require supervisor approval</li>
+                        <li><strong>BR-007:</strong> Duplicate charges (same CPT, DOS, patient) must be flagged</li>
+                        <li><strong>BR-008:</strong> Provider NPI must be enrolled with payer before submission</li>
+                    </ol>
+                </section>
+
+                <!-- Product Requirements -->
+                <section id="prd">
+                    <h2>Product Requirements Document (PRD)</h2>
+
+                    <h3>Core Features</h3>
+
+                    <h4>F1: Patient Census Management <span class="badge badge-red">P0 Critical</span></h4>
+                    <div class="card">
+                        <p><strong>Description:</strong> Real-time patient census synchronized from EHR ADT feeds, showing all patients assigned to a provider across facilities.</p>
+                        <ul>
+                            <li>Display patient name, MRN, room/bed, admission date, attending provider</li>
+                            <li>Filter by facility, unit, provider, admission status</li>
+                            <li>Auto-update on ADT events (admit, transfer, discharge)</li>
+                            <li>Visual indicator for patients with pending/submitted charges</li>
+                            <li>Offline access with sync when connectivity restored</li>
+                        </ul>
+                    </div>
+
+                    <h4>F2: Charge Capture <span class="badge badge-red">P0 Critical</span></h4>
+                    <div class="card">
+                        <p><strong>Description:</strong> Mobile-first interface for capturing professional fee charges with CPT/ICD-10 coding.</p>
+                        <ul>
+                            <li>CPT code selection with search, favorites, and specialty filtering</li>
+                            <li>ICD-10 diagnosis code selection with search and problem list import</li>
+                            <li>Modifier support (25, 26, 59, etc.) with validation rules</li>
+                            <li>E/M level calculator based on MDM or time</li>
+                            <li>Procedure templates (superbills) per specialty</li>
+                            <li>Offline charge entry with queue management</li>
+                        </ul>
+                    </div>
+
+                    <h4>F3: AI-Powered Coding Assistant <span class="badge badge-purple">P1 High</span></h4>
+                    <div class="card">
+                        <p><strong>Description:</strong> Machine learning system that analyzes clinical documentation to suggest appropriate CPT and ICD-10 codes.</p>
+                        <ul>
+                            <li>Extract clinical entities from progress notes (NLP)</li>
+                            <li>Suggest CPT codes with confidence scores</li>
+                            <li>Recommend ICD-10 codes from problem list + note analysis</li>
+                            <li>E/M level recommendation based on documented elements</li>
+                            <li>Learn from provider acceptance/rejection patterns</li>
+                            <li>Compliance alerts for potential upcoding/unbundling</li>
+                        </ul>
+                    </div>
+
+                    <h4>F4: Billing Integration <span class="badge badge-purple">P1 High</span></h4>
+                    <div class="card">
+                        <ul>
+                            <li>Post charges to EHR billing module (DFT messages)</li>
+                            <li>Direct clearinghouse integration (Availity, Change Healthcare)</li>
+                            <li>837P claim file generation</li>
+                            <li>ERA/835 remittance processing</li>
+                            <li>Denial tracking and worklist</li>
+                        </ul>
+                    </div>
+
+                    <h4>F5: Analytics & Reporting <span class="badge badge-blue">P2 Medium</span></h4>
+                    <div class="card">
+                        <ul>
+                            <li>Provider productivity dashboard (encounters, RVUs, charges)</li>
+                            <li>Charge lag analysis by provider, facility, payer</li>
+                            <li>E/M distribution and coding pattern analysis</li>
+                            <li>Missed charge reconciliation report</li>
+                            <li>MIPS quality measure tracking</li>
+                            <li>Export to Excel/PDF</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- User Stories -->
+                <section id="stories">
+                    <h2>User Stories</h2>
+
+                    <h3>Physician Stories</h3>
+
+                    <div class="user-story">
+                        <div class="user-story-id">US-001: View Patient Census</div>
+                        <p class="user-story-text">"As a hospitalist, I want to see all my assigned patients across multiple facilities so that I can efficiently plan my rounding."</p>
+                        <p style="margin: 0; font-size: 14px;"><strong>Acceptance:</strong> Census loads &lt;2s, grouped by facility/unit, real-time ADT updates, charge status indicator</p>
+                    </div>
+
+                    <div class="user-story">
+                        <div class="user-story-id">US-002: Capture Charge</div>
+                        <p class="user-story-text">"As a physician, I want to capture charges at the bedside on my phone so that I don't forget billable services."</p>
+                        <p style="margin: 0; font-size: 14px;"><strong>Acceptance:</strong> Entry &lt;30s for common E/M, favorites first, diagnoses pre-populated, works offline</p>
+                    </div>
+
+                    <div class="user-story">
+                        <div class="user-story-id">US-003: AI Code Suggestion</div>
+                        <p class="user-story-text">"As a physician, I want the system to suggest codes based on my documentation so that I code accurately and completely."</p>
+                        <p style="margin: 0; font-size: 14px;"><strong>Acceptance:</strong> Suggestions &lt;5s, confidence scores displayed, one-tap accept, reasoning provided</p>
+                    </div>
+
+                    <h3>Administrator Stories</h3>
+
+                    <div class="user-story">
+                        <div class="user-story-id">US-010: Onboard New Provider</div>
+                        <p class="user-story-text">"As a practice administrator, I want to add new providers to the system so that they can start capturing charges."</p>
+                        <p style="margin: 0; font-size: 14px;"><strong>Acceptance:</strong> Input demographics/NPI, assign to facilities, configure code sets, send welcome email</p>
+                    </div>
+
+                    <div class="user-story">
+                        <div class="user-story-id">US-011: View Productivity Reports</div>
+                        <p class="user-story-text">"As a practice administrator, I want to see provider productivity metrics so that I can identify revenue opportunities."</p>
+                        <p style="margin: 0; font-size: 14px;"><strong>Acceptance:</strong> Dashboard shows encounters/charges/RVUs, comparison to benchmarks, drill-down, export</p>
+                    </div>
+                </section>
+
+                <!-- System Architecture -->
+                <section id="architecture">
+                    <h2>System Architecture</h2>
+
+                    <h3>High-Level Architecture</h3>
+                    <div class="arch-diagram">┌─────────────────────────────────────────────────────────────────────────────────┐
+│                              CLIENT LAYER                                        │
+│   ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐        │
+│   │ iOS Mobile   │  │ Android      │  │ Web App      │  │ Admin Portal │        │
+│   │ React Native │  │ React Native │  │ Next.js 14   │  │ Next.js      │        │
+│   └──────────────┘  └──────────────┘  └──────────────┘  └──────────────┘        │
+└────────────────────────────────────┬────────────────────────────────────────────┘
+                                     │
+┌────────────────────────────────────▼────────────────────────────────────────────┐
+│                     API GATEWAY (AWS API Gateway / Kong)                         │
+│              Rate Limiting │ JWT Validation │ Request Routing                    │
+└────────────────────────────────────┬────────────────────────────────────────────┘
+                                     │
+┌────────────────────────────────────▼────────────────────────────────────────────┐
+│                       AUTHENTICATION (Auth0 / Keycloak)                          │
+│         OAuth 2.0 │ SAML 2.0 Hospital SSO │ SMART on FHIR │ MFA                  │
+└────────────────────────────────────┬────────────────────────────────────────────┘
+                                     │
+┌────────────────────────────────────▼────────────────────────────────────────────┐
+│                     MICROSERVICES (Kubernetes EKS)                               │
+│  ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐    │
+│  │ Patient    │ │ Encounter  │ │ Charge     │ │ Billing    │ │ Provider   │    │
+│  │ Service    │ │ Service    │ │ Service    │ │ Service    │ │ Service    │    │
+│  │ (Go)       │ │ (Go)       │ │ (Go)       │ │ (Go)       │ │ (Go)       │    │
+│  └────────────┘ └────────────┘ └────────────┘ └────────────┘ └────────────┘    │
+│  ┌────────────┐ ┌────────────┐ ┌─────────────────────────────────────────────┐ │
+│  │ Analytics  │ │ AI Coding  │ │        INTEGRATION ORCHESTRATOR (Go)        │ │
+│  │ (Python)   │ │ (Python)   │ │    EHR Adapters │ HL7 Router │ FHIR Map     │ │
+│  └────────────┘ └────────────┘ └─────────────────────────────────────────────┘ │
+└────────────────────────────────────┬────────────────────────────────────────────┘
+                                     │
+┌─────────────────┬──────────────────┼──────────────────┬─────────────────────────┐
+│  Message Queue  │     Cache        │   Event Stream   │      Data Layer         │
+│  Amazon SQS     │  Redis Cluster   │  Apache Kafka    │  PostgreSQL (RLS)       │
+│  • HL7 Queue    │  • Census (60s)  │  • ADT Events    │  Elasticsearch (Audit)  │
+│  • Charge Queue │  • Code Lookups  │  • Charge Events │  S3 (Documents)         │
+└─────────────────┴──────────────────┴──────────────────┴─────────────────────────┘
+                                     │
+┌────────────────────────────────────▼────────────────────────────────────────────┐
+│                        EHR INTEGRATION LAYER                                     │
+│  ┌─────────────────────────────┐  ┌─────────────────────────────┐               │
+│  │ Interface Engine            │  │ FHIR Server (HAPI R4)       │               │
+│  │ (Mirth Connect)             │  │ SMART on FHIR Auth          │               │
+│  └──────────┬──────────────────┘  └──────────┬──────────────────┘               │
+│       ┌─────┴─────┐                    ┌─────┴─────┐                             │
+│  ┌────▼────┐ ┌────▼────┐          ┌────▼────┐ ┌────▼────┐                       │
+│  │MEDITECH │ │ CERNER  │          │ CERNER  │ │  EPIC   │                       │
+│  │HL7 ADT  │ │HL7 ADT  │          │FHIR R4  │ │(Phase 4)│                       │
+│  │HL7 DFT  │ │HL7 DFT  │          │ChargeItem│ │         │                       │
+│  └─────────┘ └─────────┘          └─────────┘ └─────────┘                       │
+└─────────────────────────────────────────────────────────────────────────────────┘</div>
+
+                    <h3>Service Communication</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Technology</th>
+                                    <th>Use Case</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Synchronous (Internal)</td><td>gRPC + Protocol Buffers</td><td>Service-to-service calls</td></tr>
+                                <tr><td>Synchronous (External)</td><td>REST/JSON, GraphQL</td><td>Client-to-API communication</td></tr>
+                                <tr><td>Asynchronous</td><td>Apache Kafka</td><td>Event streaming, audit logs</td></tr>
+                                <tr><td>Task Queue</td><td>Amazon SQS</td><td>Background jobs, reports</td></tr>
+                                <tr><td>Real-time</td><td>WebSocket</td><td>Live census updates, notifications</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Database Design -->
+                <section id="database">
+                    <h2>Database Design</h2>
+
+                    <h3>Multi-Tenancy Strategy</h3>
+                    <div class="callout success">
+                        <div class="callout-title">💡 Shared Database with Row-Level Security</div>
+                        <p style="margin: 0;">Cost-efficient single database with tenant_id column and PostgreSQL RLS for strong data isolation. Enterprise tenants can upgrade to dedicated schemas.</p>
+                    </div>
+
+                    <h3>Core Table Schemas</h3>
+
+                    <h4>Tenants Table</h4>
+<pre><code><span class="sql-keyword">CREATE TABLE</span> tenants (
+    tenant_id       <span class="sql-type">UUID</span> <span class="sql-keyword">PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+    tenant_name     <span class="sql-type">VARCHAR(200)</span> <span class="sql-keyword">NOT NULL</span>,
+    tenant_type     <span class="sql-type">VARCHAR(50)</span> <span class="sql-keyword">NOT NULL</span>, <span class="sql-comment">-- 'practice', 'hospital', 'health_system'</span>
+    subscription_tier <span class="sql-type">VARCHAR(20)</span> <span class="sql-keyword">DEFAULT</span> <span class="sql-string">'basic'</span>,
+    status          <span class="sql-type">VARCHAR(20)</span> <span class="sql-keyword">DEFAULT</span> <span class="sql-string">'active'</span>,
+    settings        <span class="sql-type">JSONB</span> <span class="sql-keyword">DEFAULT</span> <span class="sql-string">'{}'</span>,
+    created_at      <span class="sql-type">TIMESTAMPTZ</span> <span class="sql-keyword">DEFAULT NOW</span>()
+);</code></pre>
+
+                    <h4>Patients Table</h4>
+<pre><code><span class="sql-keyword">CREATE TABLE</span> patients (
+    patient_id      <span class="sql-type">UUID</span> <span class="sql-keyword">PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+    tenant_id       <span class="sql-type">UUID</span> <span class="sql-keyword">NOT NULL REFERENCES</span> tenants(tenant_id),
+    mrn             <span class="sql-type">VARCHAR(50)</span> <span class="sql-keyword">NOT NULL</span>,
+    external_patient_id <span class="sql-type">VARCHAR(100)</span>, <span class="sql-comment">-- EHR patient ID</span>
+    first_name      <span class="sql-type">VARCHAR(100)</span> <span class="sql-keyword">NOT NULL</span>,
+    last_name       <span class="sql-type">VARCHAR(100)</span> <span class="sql-keyword">NOT NULL</span>,
+    date_of_birth   <span class="sql-type">DATE</span> <span class="sql-keyword">NOT NULL</span>,
+    gender          <span class="sql-type">VARCHAR(20)</span>,
+    ssn_encrypted   <span class="sql-type">BYTEA</span>, <span class="sql-comment">-- AES-256-GCM encrypted</span>
+    phone           <span class="sql-type">VARCHAR(20)</span>,
+    address_line_1  <span class="sql-type">VARCHAR(200)</span>,
+    city            <span class="sql-type">VARCHAR(100)</span>,
+    state           <span class="sql-type">VARCHAR(2)</span>,
+    zip             <span class="sql-type">VARCHAR(10)</span>,
+    created_at      <span class="sql-type">TIMESTAMPTZ</span> <span class="sql-keyword">DEFAULT NOW</span>(),
+    <span class="sql-keyword">CONSTRAINT</span> uq_patient_mrn <span class="sql-keyword">UNIQUE</span> (tenant_id, mrn)
+);
+
+<span class="sql-keyword">ALTER TABLE</span> patients <span class="sql-keyword">ENABLE ROW LEVEL SECURITY</span>;
+<span class="sql-keyword">CREATE POLICY</span> tenant_isolation <span class="sql-keyword">ON</span> patients
+    <span class="sql-keyword">USING</span> (tenant_id = current_setting(<span class="sql-string">'app.current_tenant'</span>)::<span class="sql-type">uuid</span>);</code></pre>
+
+                    <h4>Charges Table</h4>
+<pre><code><span class="sql-keyword">CREATE TABLE</span> charges (
+    charge_id           <span class="sql-type">UUID</span> <span class="sql-keyword">PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+    tenant_id           <span class="sql-type">UUID</span> <span class="sql-keyword">NOT NULL REFERENCES</span> tenants(tenant_id),
+    encounter_id        <span class="sql-type">UUID</span> <span class="sql-keyword">NOT NULL REFERENCES</span> encounters(encounter_id),
+    patient_id          <span class="sql-type">UUID</span> <span class="sql-keyword">NOT NULL REFERENCES</span> patients(patient_id),
+    provider_id         <span class="sql-type">UUID</span> <span class="sql-keyword">NOT NULL REFERENCES</span> providers(provider_id),
+    
+    <span class="sql-comment">-- CPT Coding</span>
+    cpt_code            <span class="sql-type">VARCHAR(5)</span> <span class="sql-keyword">NOT NULL</span>,
+    cpt_modifier_1      <span class="sql-type">VARCHAR(2)</span>,
+    cpt_modifier_2      <span class="sql-type">VARCHAR(2)</span>,
+    units               <span class="sql-type">DECIMAL(10,2)</span> <span class="sql-keyword">DEFAULT</span> 1.0,
+    charge_amount       <span class="sql-type">DECIMAL(12,2)</span>,
+    service_date        <span class="sql-type">DATE</span> <span class="sql-keyword">NOT NULL</span>,
+    place_of_service    <span class="sql-type">VARCHAR(2)</span> <span class="sql-keyword">NOT NULL</span>,
+    
+    <span class="sql-comment">-- AI tracking</span>
+    ai_suggested_code   <span class="sql-type">VARCHAR(5)</span>,
+    ai_confidence       <span class="sql-type">DECIMAL(5,4)</span>,
+    code_source         <span class="sql-type">VARCHAR(30)</span>, <span class="sql-comment">-- 'manual', 'ai_accepted', 'template'</span>
+    
+    <span class="sql-comment">-- Workflow</span>
+    status              <span class="sql-type">VARCHAR(30)</span> <span class="sql-keyword">DEFAULT</span> <span class="sql-string">'draft'</span>,
+    created_by          <span class="sql-type">UUID</span> <span class="sql-keyword">NOT NULL</span>,
+    created_at          <span class="sql-type">TIMESTAMPTZ</span> <span class="sql-keyword">DEFAULT NOW</span>(),
+    
+    <span class="sql-keyword">CONSTRAINT</span> chk_status <span class="sql-keyword">CHECK</span> (status <span class="sql-keyword">IN</span> 
+        (<span class="sql-string">'draft'</span>,<span class="sql-string">'pending_review'</span>,<span class="sql-string">'approved'</span>,<span class="sql-string">'submitted'</span>,<span class="sql-string">'billed'</span>,<span class="sql-string">'paid'</span>,<span class="sql-string">'denied'</span>,<span class="sql-string">'void'</span>))
+);
+
+<span class="sql-keyword">ALTER TABLE</span> charges <span class="sql-keyword">ENABLE ROW LEVEL SECURITY</span>;
+<span class="sql-keyword">CREATE INDEX</span> idx_charges_date <span class="sql-keyword">ON</span> charges(tenant_id, service_date <span class="sql-keyword">DESC</span>);
+<span class="sql-keyword">CREATE INDEX</span> idx_charges_status <span class="sql-keyword">ON</span> charges(tenant_id, status);</code></pre>
+
+                    <h4>Audit Events (HIPAA Logging)</h4>
+<pre><code><span class="sql-keyword">CREATE TABLE</span> audit_events (
+    audit_id        <span class="sql-type">UUID</span> <span class="sql-keyword">PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+    tenant_id       <span class="sql-type">UUID</span> <span class="sql-keyword">NOT NULL</span>,
+    event_type      <span class="sql-type">VARCHAR(50)</span> <span class="sql-keyword">NOT NULL</span>, <span class="sql-comment">-- 'create', 'read', 'update', 'delete'</span>
+    entity_type     <span class="sql-type">VARCHAR(50)</span> <span class="sql-keyword">NOT NULL</span>,
+    entity_id       <span class="sql-type">UUID</span>,
+    user_id         <span class="sql-type">UUID</span> <span class="sql-keyword">NOT NULL</span>,
+    ip_address      <span class="sql-type">INET</span>,
+    old_values      <span class="sql-type">JSONB</span>,
+    new_values      <span class="sql-type">JSONB</span>,
+    event_timestamp <span class="sql-type">TIMESTAMPTZ</span> <span class="sql-keyword">NOT NULL DEFAULT NOW</span>(),
+    event_hash      <span class="sql-type">VARCHAR(64)</span> <span class="sql-comment">-- SHA-256 for integrity</span>
+) <span class="sql-keyword">PARTITION BY RANGE</span> (event_timestamp);
+<span class="sql-comment">-- 6-year retention for HIPAA compliance</span></code></pre>
+                </section>
+
+                <!-- API Design -->
+                <section id="api">
+                    <h2>API Design</h2>
+
+                    <div class="callout">
+                        <div class="callout-title">📍 Base URL</div>
+                        <p style="margin: 0;"><code>https://api.medcapturepro.com/v1</code></p>
+                        <p style="margin: 8px 0 0; font-size: 14px;">All requests require: <code>Authorization: Bearer &lt;jwt&gt;</code> + <code>X-Tenant-ID: &lt;uuid&gt;</code></p>
+                    </div>
+
+                    <h3>Charge Endpoints</h3>
+
+                    <div class="api-endpoint">
+                        <div class="api-header">
+                            <span class="api-method method-get">GET</span>
+                            <span class="api-path">/charges</span>
+                        </div>
+                        <div class="api-body">
+                            <p>List charges with filtering and pagination</p>
+                            <p><strong>Query Params:</strong> <code>provider_id</code>, <code>status</code>, <code>service_date_from</code>, <code>service_date_to</code>, <code>page</code>, <code>limit</code></p>
+                        </div>
+                    </div>
+
+                    <div class="api-endpoint">
+                        <div class="api-header">
+                            <span class="api-method method-post">POST</span>
+                            <span class="api-path">/charges</span>
+                        </div>
+                        <div class="api-body">
+                            <p>Create a new charge</p>
+<pre><code>{
+  "encounter_id": "uuid",
+  "provider_id": "uuid",
+  "cpt_code": "99223",
+  "modifiers": ["25"],
+  "service_date": "2025-01-15",
+  "place_of_service": "21",
+  "diagnoses": [
+    {"icd10_code": "J18.9", "sequence": 1},
+    {"icd10_code": "E11.9", "sequence": 2}
+  ],
+  "units": 1
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="api-endpoint">
+                        <div class="api-header">
+                            <span class="api-method method-post">POST</span>
+                            <span class="api-path">/ai/suggest-codes</span>
+                        </div>
+                        <div class="api-body">
+                            <p>Get AI-powered code suggestions from clinical documentation</p>
+<pre><code>Request: { "encounter_id": "uuid", "clinical_note": "65 y/o male..." }
+
+Response:
+{
+  "cpt_suggestions": [
+    {"cpt_code": "99223", "description": "Initial hosp care high", "confidence": 0.92}
+  ],
+  "icd10_suggestions": [
+    {"icd10_code": "J44.1", "description": "COPD exacerbation", "confidence": 0.95}
+  ],
+  "em_level_analysis": { "recommended_level": 3, "mdm_complexity": "high" }
+}</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Security -->
+                <section id="security">
+                    <h2>Security & HIPAA Compliance</h2>
+
+                    <h3>HIPAA Technical Safeguards</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>HIPAA Requirement</th>
+                                    <th>Implementation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Access Control (§164.312(a))</td><td>RBAC with SMART on FHIR scopes; unique user IDs; 15-min timeout; MFA</td></tr>
+                                <tr><td>Audit Controls (§164.312(b))</td><td>All PHI access logged to Elasticsearch; immutable; 6-year retention</td></tr>
+                                <tr><td>Integrity (§164.312(c))</td><td>Database checksums; document versioning; change tracking</td></tr>
+                                <tr><td>Authentication (§164.312(d))</td><td>SAML 2.0 SSO; OAuth 2.0 APIs; biometric mobile</td></tr>
+                                <tr><td>Transmission Security (§164.312(e))</td><td>TLS 1.3 everywhere; VPN for HL7; certificate pinning</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Encryption Strategy</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Data State</th>
+                                    <th>Method</th>
+                                    <th>Key Management</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>At Rest (Database)</td><td>AES-256 TDE</td><td>AWS KMS customer-managed keys</td></tr>
+                                <tr><td>At Rest (Files)</td><td>SSE-KMS</td><td>S3 bucket policy enforced</td></tr>
+                                <tr><td>In Transit</td><td>TLS 1.3</td><td>ACM managed certificates</td></tr>
+                                <tr><td>Application-Level</td><td>AES-256-GCM</td><td>SSN, Tax ID - envelope encryption</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Role-Based Access Control</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Role</th>
+                                    <th>Permissions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Physician</td><td>Full charge capture, view own census, sign documentation, view own reports</td></tr>
+                                <tr><td>APP/NP</td><td>Charge capture (may need co-sign), view census, documentation</td></tr>
+                                <tr><td>Billing Staff</td><td>Review/approve charges, submit claims, view all reports</td></tr>
+                                <tr><td>Practice Admin</td><td>Manage providers, facilities, view analytics, configure rules</td></tr>
+                                <tr><td>Super Admin</td><td>Tenant config, user management, integration setup, audit access</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Meditech -->
+                <section id="meditech">
+                    <h2>Meditech Integration</h2>
+
+                    <p><strong>Market share: 9.64%</strong> — Strong presence in community hospitals. Uses hybrid approach: HL7 v2.x messaging for charge posting + FHIR APIs for patient data (Expanse only).</p>
+
+                    <div class="arch-diagram">MEDITECH INTEGRATION ADAPTER
+════════════════════════════
+
+INBOUND (From Meditech)                    OUTBOUND (To Meditech)
+───────────────────────                    ──────────────────────
+ADT Messages via MLLP (Port 2575)          DFT^P03 via MLLP
+
+┌────────────────────────────────┐         ┌────────────────────────────────┐
+│ A01 (Admit) → Create Encounter │         │ MSH - Message Header           │
+│ A02 (Transfer) → Update Room   │         │ PID - Patient ID               │
+│ A03 (Discharge) → Complete     │         │ PV1 - Patient Visit            │
+│ A04 (Register) → Create OP     │         │ FT1 - Financial Transaction    │
+│ A08 (Update) → Update Demo     │         │   • CPT Code, Service Date     │
+└────────────────────────────────┘         │ DG1 - Diagnosis (ICD-10)       │
+                                           └────────────────────────────────┘
+
+FHIR API (Expanse 2.2+ Only)
+Base: https://{tenant}.meditech.cloud/v2/uscore/STU7
+Resources: Patient, Encounter, Condition, Observation
+⚠️ Charge posting NOT via FHIR — must use HL7 DFT</div>
+
+                    <h3>Version Support Matrix</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>Version</th><th>ADT Feed</th><th>Charge Post</th><th>FHIR API</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Expanse</td><td>✅ HL7 v2.5.1</td><td>✅ DFT^P03</td><td>✅ R4</td></tr>
+                                <tr><td>6.x</td><td>✅ HL7 v2.4</td><td>✅ DFT^P03</td><td>❌</td></tr>
+                                <tr><td>Client/Server</td><td>✅ HL7 v2.3</td><td>✅ DFT^P03</td><td>❌</td></tr>
+                                <tr><td>MAGIC</td><td>⚠️ Custom</td><td>⚠️ Custom</td><td>❌</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Cerner -->
+                <section id="cerner">
+                    <h2>Cerner / Oracle Health Integration</h2>
+
+                    <p><strong>Market share: 22.9%</strong> — Modern API-first integration via FHIR R4 and SMART on FHIR.</p>
+
+                    <div class="arch-diagram">CERNER INTEGRATION ADAPTER
+══════════════════════════
+
+FHIR R4 API (Primary Method)
+Base: https://fhir-ehr-code.cerner.com/r4/{tenant_id}
+Auth: SMART on FHIR / OAuth 2.0
+
+CHARGE POSTING (POST /ChargeItem)          CENSUS/PATIENT DATA
+─────────────────────────────────          ────────────────────
+{                                          GET /Encounter?class=inpatient
+  "resourceType": "ChargeItem",            GET /Patient/{id}
+  "status": "unknown",                     GET /Condition?patient={id}
+  "code": {"coding": [{
+    "system": ".../CPT",
+    "code": "99223"
+  }]},
+  "subject": {"reference": "Patient/123"},
+  "context": {"reference": "Encounter/456"},
+  "quantity": {"value": 1},
+  "occurrenceDateTime": "2025-01-15"
+}
+
+CODE TIER HIERARCHY: CDM_SCHED → CPT → HCPCS → PROCCODE</div>
+
+                    <h3>Certification Requirements</h3>
+                    <ol>
+                        <li>Register application at <code>code.cerner.com</code> developer portal</li>
+                        <li>Test in sandbox environment (tenant: ec2458f2-1e24-41c8-b71b-0e701af7583d)</li>
+                        <li>Complete Oracle Health Validation Program</li>
+                        <li>DNS TXT record with cerner-client-id for production</li>
+                        <li>OV/EV SSL certificates recommended</li>
+                    </ol>
+                </section>
+
+                <!-- HL7 & FHIR -->
+                <section id="hl7">
+                    <h2>HL7 & FHIR Specifications</h2>
+
+                    <h3>ADT^A01 - Patient Admit</h3>
+<pre><code>MSH|^~\&|MEDITECH|HOSPITAL|MEDCAPTURE|CLOUD|20250115120000||ADT^A01|MSG00001|P|2.5.1
+EVN|A01|20250115120000
+PID|1||12345678^^^HOSP^MR||Smith^John^A||19550315|M|||123 Main St^^Atlanta^GA^30301
+PV1|1|I|3WEST^312^A^HOSP^^^|||1234567890^Doe^Jane^MD||||||||INP|||||||||||||||||||||20250115120000</code></pre>
+
+                    <h3>DFT^P03 - Charge Posting</h3>
+<pre><code>MSH|^~\&|MEDCAPTURE|CLOUD|MEDITECH|HOSPITAL|20250115143000||DFT^P03|MSG00002|P|2.5.1
+EVN|P03|20250115143000
+PID|1||12345678^^^HOSP^MR||Smith^John^A||19550315|M
+PV1|1|I|3WEST^312^A|||1234567890^Doe^Jane^MD||||||||INP|||||||||||||||ACC123456
+FT1|1|||20250115|20250115|CG|99223^Initial Hosp Care High^^CPT|Initial Visit||1||||||21|||1234567890
+DG1|1||J18.9^Pneumonia^ICD10|||A
+DG1|2||E11.9^Type 2 DM^ICD10|||S</code></pre>
+
+                    <h3>ACK Response Handling</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>ACK Code</th><th>Meaning</th><th>Action</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>AA</code></td><td>Application Accept</td><td>Mark charge as submitted</td></tr>
+                                <tr><td><code>AE</code></td><td>Application Error</td><td>Retry with exponential backoff</td></tr>
+                                <tr><td><code>AR</code></td><td>Application Reject</td><td>Flag for manual review, parse ERR segment</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Tech Stack -->
+                <section id="stack">
+                    <h2>Technology Stack</h2>
+
+                    <h3>Frontend</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>Layer</th><th>Technology</th><th>Rationale</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Mobile</td><td>React Native + TypeScript</td><td>Cross-platform, offline-first, native performance</td></tr>
+                                <tr><td>Web</td><td>Next.js 14 + React 18</td><td>SSR, TypeScript, excellent DX</td></tr>
+                                <tr><td>State</td><td>TanStack Query + Zustand</td><td>Server state caching, optimistic updates</td></tr>
+                                <tr><td>UI</td><td>shadcn/ui + Tailwind CSS</td><td>Accessible components, rapid development</td></tr>
+                                <tr><td>Offline</td><td>WatermelonDB (mobile)</td><td>SQLite-based, large dataset support</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Backend</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>Layer</th><th>Technology</th><th>Rationale</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Primary Language</td><td>Go (Golang)</td><td>High performance, excellent concurrency</td></tr>
+                                <tr><td>AI/ML Services</td><td>Python (FastAPI)</td><td>ML model serving, NLP pipelines</td></tr>
+                                <tr><td>API</td><td>gRPC (internal), REST (external)</td><td>Performance + flexibility</td></tr>
+                                <tr><td>Message Queue</td><td>Amazon SQS</td><td>Managed, reliable, cost-effective</td></tr>
+                                <tr><td>Event Streaming</td><td>Apache Kafka (MSK)</td><td>Audit logs, event sourcing</td></tr>
+                                <tr><td>Interface Engine</td><td>Mirth Connect</td><td>HL7 transformation, proven healthcare</td></tr>
+                                <tr><td>FHIR Server</td><td>HAPI FHIR</td><td>Full R4 compliance, SMART on FHIR</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Infrastructure</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>Component</th><th>AWS Service</th><th>Configuration</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Primary Database</td><td>PostgreSQL (RDS)</td><td>Multi-AZ, RLS multi-tenant</td></tr>
+                                <tr><td>Cache</td><td>Redis (ElastiCache)</td><td>Session, census cache</td></tr>
+                                <tr><td>Search/Audit</td><td>OpenSearch</td><td>6-year retention</td></tr>
+                                <tr><td>Storage</td><td>S3 with SSE-KMS</td><td>Documents, backups</td></tr>
+                                <tr><td>Compute</td><td>EKS (Kubernetes)</td><td>Managed node groups</td></tr>
+                                <tr><td>CDN</td><td>CloudFront</td><td>Static assets, API caching</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Development Phases -->
+                <section id="phases">
+                    <h2>Development Phases</h2>
+
+                    <div class="phase-card phase-1">
+                        <div class="phase-header">
+                            <span class="phase-title">Phase 1: MVP</span>
+                            <span class="phase-duration">Months 1-4</span>
+                        </div>
+                        <p><strong>Goal:</strong> Core charge capture for Cerner, single-tenant proof-of-concept</p>
+                        <ul>
+                            <li>Core charge capture workflow (CPT, ICD-10, modifiers)</li>
+                            <li>Cerner FHIR integration (ChargeItem, Encounter, Patient)</li>
+                            <li>Web application with responsive mobile design</li>
+                            <li>Basic reporting (charges by provider, by date)</li>
+                            <li>OAuth 2.0 authentication (Auth0)</li>
+                        </ul>
+                    </div>
+
+                    <div class="phase-card phase-2">
+                        <div class="phase-header">
+                            <span class="phase-title">Phase 2: Multi-Tenant + Meditech</span>
+                            <span class="phase-duration">Months 5-8</span>
+                        </div>
+                        <p><strong>Goal:</strong> Production-ready multi-tenant platform with Meditech integration</p>
+                        <ul>
+                            <li>Full multi-tenancy with Row-Level Security</li>
+                            <li>Tenant onboarding and configuration UI</li>
+                            <li>Meditech HL7 integration (ADT + DFT)</li>
+                            <li>Native iOS/Android apps with offline support</li>
+                            <li>HIPAA-compliant audit logging</li>
+                        </ul>
+                    </div>
+
+                    <div class="phase-card phase-3">
+                        <div class="phase-header">
+                            <span class="phase-title">Phase 3: Analytics & AI</span>
+                            <span class="phase-duration">Months 9-12</span>
+                        </div>
+                        <p><strong>Goal:</strong> Differentiated analytics and AI-powered coding assistance</p>
+                        <ul>
+                            <li>AI-powered CPT/ICD-10 code suggestions (GPT-4 + fine-tuned)</li>
+                            <li>Real-time dashboards (RVU tracking, charge lag, productivity)</li>
+                            <li>Charge-note reconciliation with missing charge alerts</li>
+                            <li>MIPS quality measure tracking</li>
+                        </ul>
+                    </div>
+
+                    <div class="phase-card phase-4">
+                        <div class="phase-header">
+                            <span class="phase-title">Phase 4: Enterprise Scale</span>
+                            <span class="phase-duration">Months 13-18</span>
+                        </div>
+                        <p><strong>Goal:</strong> Enterprise features, Epic integration, compliance certifications</p>
+                        <ul>
+                            <li>Epic App Orchard integration</li>
+                            <li>Claims submission and RCM integration</li>
+                            <li>Denial management workflow</li>
+                            <li>SSO with hospital IdPs (SAML 2.0)</li>
+                            <li>HITRUST CSF certification</li>
+                            <li>Multi-region deployment</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Infrastructure Costs -->
+                <section id="costs">
+                    <h2>Infrastructure Costs (Solo Development)</h2>
+
+                    <div class="callout success">
+                        <div class="callout-title">💡 Solo Developer Approach</div>
+                        <p style="margin: 0;">These costs assume you're building this yourself. No hiring costs included. Costs scale with usage — start minimal in development, scale in production.</p>
+                    </div>
+
+                    <h3>Phase 1: MVP (Months 1-4)</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>Service</th><th>Monthly</th><th>4-Mo Total</th><th>Notes</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>RDS PostgreSQL (db.t3.medium)</td><td>$65</td><td>$260</td><td>Single-AZ, 100GB</td></tr>
+                                <tr><td>EKS Cluster</td><td>$73</td><td>$292</td><td>Control plane</td></tr>
+                                <tr><td>EC2 Workers (2x t3.medium spot)</td><td>$40</td><td>$160</td><td>Spot for dev</td></tr>
+                                <tr><td>ElastiCache Redis (t3.micro)</td><td>$12</td><td>$48</td><td>Session/cache</td></tr>
+                                <tr><td>S3 + CloudWatch + Route53</td><td>$15</td><td>$60</td><td>Storage, logs, DNS</td></tr>
+                                <tr><td>Auth0 (Free tier)</td><td>$0</td><td>$0</td><td>Up to 7K MAU</td></tr>
+                                <tr><td>GitHub Pro + Vercel Pro</td><td>$24</td><td>$96</td><td>CI/CD, hosting</td></tr>
+                                <tr><td>OpenAI API (dev)</td><td>$20</td><td>$80</td><td>AI testing</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="cost-total">
+                        <span>Phase 1 Total</span>
+                        <span>~$250/mo | $996 for 4 months</span>
+                    </div>
+
+                    <h3>Phase 2: Multi-Tenant + Meditech (Months 5-8)</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>Service</th><th>Monthly</th><th>4-Mo Total</th><th>Notes</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>RDS PostgreSQL (db.t3.large)</td><td>$130</td><td>$520</td><td>Multi-AZ staging</td></tr>
+                                <tr><td>EC2 Workers (3x t3.large)</td><td>$180</td><td>$720</td><td>More capacity</td></tr>
+                                <tr><td>EC2 Mirth Connect (t3.medium)</td><td>$30</td><td>$120</td><td>Interface engine</td></tr>
+                                <tr><td>OpenSearch (t3.small.search)</td><td>$36</td><td>$144</td><td>Audit logs</td></tr>
+                                <tr><td>MSK Kafka (kafka.t3.small)</td><td>$85</td><td>$340</td><td>Event streaming</td></tr>
+                                <tr><td>ElastiCache Redis (t3.small)</td><td>$24</td><td>$96</td><td>Upgraded</td></tr>
+                                <tr><td>EKS + ALB + NAT</td><td>$150</td><td>$600</td><td>Networking</td></tr>
+                                <tr><td>Expo EAS Build</td><td>$29</td><td>$116</td><td>Mobile builds</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="cost-total">
+                        <span>Phase 2 Total</span>
+                        <span>~$664/mo | $2,656 for 4 months</span>
+                    </div>
+
+                    <h3>Phase 3: Analytics & AI (Months 9-12)</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>Service</th><th>Monthly</th><th>4-Mo Total</th><th>Notes</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>RDS PostgreSQL (db.r6g.large)</td><td>$280</td><td>$1,120</td><td>Production Multi-AZ</td></tr>
+                                <tr><td>EC2 Workers (4x t3.xlarge)</td><td>$480</td><td>$1,920</td><td>Production workloads</td></tr>
+                                <tr><td>OpenSearch (m6g.large x2)</td><td>$220</td><td>$880</td><td>Analytics, 6yr retention</td></tr>
+                                <tr><td>MSK Kafka (m5.large x2)</td><td>$340</td><td>$1,360</td><td>Production throughput</td></tr>
+                                <tr><td>ElastiCache Redis (r6g.large)</td><td>$145</td><td>$580</td><td>Multi-AZ</td></tr>
+                                <tr><td>OpenAI API + SageMaker</td><td>$350</td><td>$1,400</td><td>AI at scale</td></tr>
+                                <tr><td>Other (ALB, WAF, CloudFront)</td><td>$250</td><td>$1,000</td><td>Security, CDN</td></tr>
+                                <tr><td>Auth0 Essential</td><td>$35</td><td>$140</td><td>SSO upgrade</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="cost-total">
+                        <span>Phase 3 Total</span>
+                        <span>~$2,100/mo | $8,400 for 4 months</span>
+                    </div>
+
+                    <h3>Phase 4: Enterprise (Months 13-18)</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>Service</th><th>Monthly</th><th>6-Mo Total</th><th>Notes</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>RDS PostgreSQL (db.r6g.xlarge)</td><td>$560</td><td>$3,360</td><td>Read replicas, 1TB</td></tr>
+                                <tr><td>EKS + EC2 (production)</td><td>$1,200</td><td>$7,200</td><td>Auto-scaling</td></tr>
+                                <tr><td>OpenSearch (production)</td><td>$450</td><td>$2,700</td><td>3-node cluster</td></tr>
+                                <tr><td>MSK Kafka (production)</td><td>$600</td><td>$3,600</td><td>High throughput</td></tr>
+                                <tr><td>ElastiCache (cluster mode)</td><td>$290</td><td>$1,740</td><td>Multi-AZ cluster</td></tr>
+                                <tr><td>WAF + Shield + Backup</td><td>$250</td><td>$1,500</td><td>Security, DR</td></tr>
+                                <tr><td>AI Services</td><td>$400</td><td>$2,400</td><td>Production AI</td></tr>
+                                <tr><td>Auth0 Professional</td><td>$240</td><td>$1,440</td><td>Enterprise SSO</td></tr>
+                                <tr><td>Monitoring (DataDog)</td><td>$150</td><td>$900</td><td>APM, logs</td></tr>
+                                <tr><td>HITRUST Assessment</td><td>—</td><td>$15,000</td><td>One-time certification</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="cost-total">
+                        <span>Phase 4 Total</span>
+                        <span>~$4,140/mo | $39,840 for 6 months</span>
+                    </div>
+
+                    <h3>Total 18-Month Infrastructure Investment</h3>
+                    <div class="total-box">
+                        <div class="card-grid" style="margin-bottom: 24px;">
+                            <div class="stat-card" style="border-color: var(--accent-green);">
+                                <div class="stat-value" style="font-size: 24px; background: var(--accent-green); -webkit-background-clip: text;">$996</div>
+                                <div class="stat-label">Phase 1 (4 mo)</div>
+                            </div>
+                            <div class="stat-card" style="border-color: var(--accent);">
+                                <div class="stat-value" style="font-size: 24px;">$2,656</div>
+                                <div class="stat-label">Phase 2 (4 mo)</div>
+                            </div>
+                            <div class="stat-card" style="border-color: var(--accent-purple);">
+                                <div class="stat-value" style="font-size: 24px; background: var(--accent-purple); -webkit-background-clip: text;">$8,400</div>
+                                <div class="stat-label">Phase 3 (4 mo)</div>
+                            </div>
+                            <div class="stat-card" style="border-color: var(--accent-orange);">
+                                <div class="stat-value" style="font-size: 24px; background: var(--accent-orange); -webkit-background-clip: text;">$39,840</div>
+                                <div class="stat-label">Phase 4 (6 mo)</div>
+                            </div>
+                        </div>
+                        <div class="total-amount">$51,892</div>
+                        <div class="total-label">Total 18-Month Infrastructure Cost (No Hiring)</div>
+                    </div>
+
+                    <h3>Cost Optimization Tips</h3>
+                    <ul>
+                        <li><strong>Reserved Instances:</strong> Save 30-50% on RDS/EC2 after Phase 2 validation</li>
+                        <li><strong>Spot Instances:</strong> Use for dev/test environments (up to 70% savings)</li>
+                        <li><strong>AWS Savings Plans:</strong> Commit after MVP for compute savings</li>
+                        <li><strong>Free Tier:</strong> Maximize in Phase 1 (750 hrs EC2/RDS free)</li>
+                        <li><strong>Serverless:</strong> Consider Lambda for low-traffic services</li>
+                    </ul>
+                </section>
+
+                <!-- Footer -->
+                <div class="footer">
+                    <p>MedCapture Pro — Technical Documentation v1.0</p>
+                    <p>Last Updated: December 2025</p>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Mobile sidebar toggle
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('.nav-item a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const target = document.querySelector(targetId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Close mobile sidebar
+                    document.getElementById('sidebar').classList.remove('open');
+                }
+            });
+        });
+
+        // Highlight active nav link on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-item a');
+
+        const observerOptions = {
+            rootMargin: '-20% 0px -80% 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + entry.target.id) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+    </script>
+</body>
+</html>

@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCapture AI | Enterprise Healthcare Charge Capture Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-deep: #0a1628;
+            --navy-mid: #1a2942;
+            --navy-light: #2a3f5f;
+            --slate: #64748b;
+            --slate-light: #94a3b8;
+            --emerald: #10b981;
+            --emerald-dark: #059669;
+            --emerald-glow: rgba(16, 185, 129, 0.15);
+            --gold: #f59e0b;
+            --gold-light: #fbbf24;
+            --white: #ffffff;
+            --off-white: #f8fafc;
+            --gradient-hero: linear-gradient(135deg, #0a1628 0%, #1a2942 50%, #0f2027 100%);
+            --gradient-card: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+            --gradient-emerald: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--navy-deep);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'DM Serif Display', serif;
+            font-weight: 400;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 22, 40, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-emerald);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--slate-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--emerald);
+        }
+
+        .nav-cta {
+            background: var(--gradient-emerald);
+            color: var(--white);
+            padding: 0.75rem 1.75rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: var(--gradient-hero);
+            display: flex;
+            align-items: center;
+            padding: 8rem 4rem 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(ellipse, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(to top, var(--navy-deep), transparent);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 750px;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--emerald);
+            margin-bottom: 2rem;
+        }
+
+        .hero-badge span {
+            width: 8px;
+            height: 8px;
+            background: var(--emerald);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--white) 0%, var(--slate-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            background: var(--gradient-emerald);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.35rem;
+            color: var(--slate-light);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-value {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.5rem;
+            color: var(--emerald);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--slate-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-emerald);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px rgba(16, 185, 129, 0.35);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.25);
+        }
+
+        .hero-visual {
+            position: absolute;
+            right: 4rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 550px;
+            height: 450px;
+            z-index: 1;
+            animation: fadeInRight 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateY(-50%) translateX(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(-50%) translateX(0);
+            }
+        }
+
+        .dashboard-preview {
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-card);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .dashboard-title {
+            font-size: 0.85rem;
+            color: var(--slate-light);
+        }
+
+        .dashboard-dots {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .dashboard-dots span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dashboard-dots span:nth-child(1) { background: #ef4444; }
+        .dashboard-dots span:nth-child(2) { background: #f59e0b; }
+        .dashboard-dots span:nth-child(3) { background: #10b981; }
+
+        .dashboard-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .metric-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .metric-card-label {
+            font-size: 0.7rem;
+            color: var(--slate);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-card-value {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+
+        .metric-card-change {
+            font-size: 0.75rem;
+            color: var(--emerald);
+            margin-top: 0.25rem;
+        }
+
+        .dashboard-chart {
+            background: rgba(255,255,255,0.02);
+            border-radius: 12px;
+            padding: 1rem;
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            height: 100%;
+            padding-top: 2rem;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: linear-gradient(to top, var(--emerald), rgba(16, 185, 129, 0.3));
+            border-radius: 4px 4px 0 0;
+            animation: growUp 1.5s ease-out forwards;
+        }
+
+        @keyframes growUp {
+            from { height: 0; }
+        }
+
+        .chart-bar:nth-child(1) { height: 45%; animation-delay: 0.1s; }
+        .chart-bar:nth-child(2) { height: 65%; animation-delay: 0.2s; }
+        .chart-bar:nth-child(3) { height: 55%; animation-delay: 0.3s; }
+        .chart-bar:nth-child(4) { height: 80%; animation-delay: 0.4s; }
+        .chart-bar:nth-child(5) { height: 70%; animation-delay: 0.5s; }
+        .chart-bar:nth-child(6) { height: 90%; animation-delay: 0.6s; }
+        .chart-bar:nth-child(7) { height: 75%; animation-delay: 0.7s; }
+        .chart-bar:nth-child(8) { height: 95%; animation-delay: 0.8s; }
+
+        /* Section Styles */
+        section {
+            padding: 8rem 4rem;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 5rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--emerald);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--slate-light);
+            line-height: 1.8;
+        }
+
+        /* Problem Section */
+        .problem {
+            background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .problem-card {
+            background: var(--gradient-card);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .problem-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(239, 68, 68, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .problem-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .problem-card p {
+            color: var(--slate-light);
+            font-size: 1rem;
+        }
+
+        .problem-stat {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .problem-stat-value {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+            color: #ef4444;
+        }
+
+        .problem-stat-label {
+            font-size: 0.85rem;
+            color: var(--slate);
+            margin-top: 0.25rem;
+        }
+
+        /* Market Section */
+        .market {
+            background: var(--navy-mid);
+        }
+
+        .market-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .market-visual {
+            position: relative;
+        }
+
+        .market-circle {
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--emerald) 0deg 115deg,
+                var(--gold) 115deg 180deg,
+                var(--navy-light) 180deg 360deg
+            );
+            position: relative;
+            box-shadow: 0 0 100px rgba(16, 185, 129, 0.2);
+        }
+
+        .market-circle::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            background: var(--navy-mid);
+            border-radius: 50%;
+        }
+
+        .market-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .market-center-value {
+            font-family: 'DM Serif Display', serif;
+            font-size: 3rem;
+            color: var(--white);
+        }
+
+        .market-center-label {
+            font-size: 0.9rem;
+            color: var(--slate-light);
+        }
+
+        .market-legend {
+            position: absolute;
+            right: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .legend-text {
+            font-size: 0.85rem;
+            color: var(--slate-light);
+        }
+
+        .market-text h3 {
+            font-size: 2.25rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .market-text p {
+            color: var(--slate-light);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .market-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .highlight {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .highlight-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--emerald-glow);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--emerald);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .highlight-text {
+            color: var(--slate-light);
+            font-size: 1rem;
+        }
+
+        .highlight-text strong {
+            color: var(--white);
+        }
+
+        /* Solution Section */
+        .solution {
+            background: linear-gradient(180deg, var(--navy-mid) 0%, var(--navy-deep) 100%);
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .solution-card {
+            background: var(--gradient-card);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            padding: 3rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .solution-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-emerald);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .solution-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .solution-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(16, 185, 129, 0.3);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+
+        .solution-number {
+            font-family: 'DM Serif Display', serif;
+            font-size: 4rem;
+            color: rgba(16, 185, 129, 0.15);
+            position: absolute;
+            top: 1rem;
+            right: 2rem;
+        }
+
+        .solution-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--emerald-glow);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .solution-card h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .solution-card p {
+            color: var(--slate-light);
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .solution-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .solution-feature {
+            background: rgba(255,255,255,0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--slate-light);
+        }
+
+        /* Technology Section */
+        .technology {
+            background: var(--navy-deep);
+            position: relative;
+        }
+
+        .technology::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--emerald));
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .tech-category {
+            background: var(--gradient-card);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        .tech-category-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--emerald);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .tech-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .tech-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--slate-light);
+            font-size: 0.95rem;
+        }
+
+        .tech-item-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--slate);
+            border-radius: 50%;
+        }
+
+        .architecture-diagram {
+            background: var(--gradient-card);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .architecture-diagram h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--white);
+        }
+
+        .arch-layers {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .arch-layer {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .arch-layer-label {
+            width: 150px;
+            text-align: right;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--slate);
+            flex-shrink: 0;
+        }
+
+        .arch-layer-boxes {
+            display: flex;
+            gap: 0.75rem;
+            flex: 1;
+        }
+
+        .arch-box {
+            flex: 1;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 10px;
+            padding: 1rem;
+            font-size: 0.85rem;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .arch-box.highlight-box {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        /* Competitive Section */
+        .competitive {
+            background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+        }
+
+        .comparison-table {
+            background: var(--gradient-card);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        .table-header {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            background: rgba(255,255,255,0.03);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .table-header-cell {
+            padding: 1.5rem 2rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .table-header-cell:first-child {
+            text-align: left;
+            color: var(--slate-light);
+        }
+
+        .table-header-cell.our-product {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--emerald);
+        }
+
+        .table-row {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .table-row:last-child {
+            border-bottom: none;
+        }
+
+        .table-cell {
+            padding: 1.25rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .table-cell:first-child {
+            justify-content: flex-start;
+            color: var(--slate-light);
+        }
+
+        .table-cell.our-product {
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .check {
+            color: var(--emerald);
+            font-size: 1.25rem;
+        }
+
+        .cross {
+            color: var(--slate);
+            font-size: 1.25rem;
+        }
+
+        .partial {
+            color: var(--gold);
+            font-size: 0.85rem;
+        }
+
+        /* Investment Section */
+        .investment {
+            background: var(--navy-mid);
+            position: relative;
+        }
+
+        .investment-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .investment-ask {
+            background: var(--gradient-card);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 24px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .investment-ask::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-emerald);
+        }
+
+        .investment-ask h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .investment-amount {
+            font-family: 'DM Serif Display', serif;
+            font-size: 4rem;
+            color: var(--emerald);
+            margin-bottom: 2rem;
+        }
+
+        .investment-breakdown {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .breakdown-label {
+            color: var(--slate-light);
+        }
+
+        .breakdown-value {
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .timeline h3 {
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 1.5rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 40px;
+            bottom: -2rem;
+            width: 2px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-dot {
+            width: 32px;
+            height: 32px;
+            background: var(--emerald-glow);
+            border: 2px solid var(--emerald);
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--emerald);
+        }
+
+        .timeline-content h4 {
+            font-size: 1.25rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: var(--slate-light);
+            font-size: 0.95rem;
+        }
+
+        .timeline-duration {
+            font-size: 0.8rem;
+            color: var(--emerald);
+            margin-top: 0.5rem;
+        }
+
+        /* Team Section */
+        .team {
+            background: linear-gradient(180deg, var(--navy-mid) 0%, var(--navy-deep) 100%);
+        }
+
+        .team-intro {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .team-intro p {
+            font-size: 1.2rem;
+            color: var(--slate-light);
+        }
+
+        .capabilities {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .capability {
+            background: var(--gradient-card);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .capability:hover {
+            transform: translateY(-5px);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .capability-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--emerald-glow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .capability h4 {
+            font-size: 1.25rem;
+            color: var(--white);
+            margin-bottom: 0.75rem;
+        }
+
+        .capability p {
+            color: var(--slate-light);
+            font-size: 0.95rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: var(--gradient-hero);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -50%;
+            width: 200%;
+            height: 300%;
+            background: radial-gradient(ellipse, rgba(16, 185, 129, 0.1) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .cta p {
+            font-size: 1.25rem;
+            color: var(--slate-light);
+            margin-bottom: 3rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy-deep);
+            padding: 4rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            color: var(--slate);
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--slate-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--emerald);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-visual {
+                display: none;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            section {
+                padding: 5rem 2rem;
+            }
+
+            nav {
+                padding: 1rem 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .problem-grid,
+            .solution-grid,
+            .tech-stack,
+            .capabilities {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .market-content,
+            .investment-content {
+                grid-template-columns: 1fr;
+            }
+
+            .market-visual {
+                order: 2;
+                display: flex;
+                justify-content: center;
+            }
+
+            .comparison-table {
+                overflow-x: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 7rem 1.5rem 4rem;
+            }
+
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .hero-ctas {
+                flex-direction: column;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .problem-grid,
+            .solution-grid,
+            .tech-stack,
+            .capabilities {
+                grid-template-columns: 1fr;
+            }
+
+            .market-circle {
+                width: 280px;
+                height: 280px;
+            }
+
+            .market-circle::before {
+                width: 140px;
+                height: 140px;
+            }
+
+            .market-legend {
+                position: static;
+                transform: none;
+                flex-direction: row;
+                justify-content: center;
+                margin-top: 2rem;
+            }
+
+            .cta h2 {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">
+            <div class="logo-icon">💊</div>
+            MedCapture AI
+        </a>
+        <ul class="nav-links">
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#market">Market</a></li>
+            <li><a href="#solution">Solution</a></li>
+            <li><a href="#technology">Technology</a></li>
+            <li><a href="#investment">Investment</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta">Schedule Meeting</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span></span>
+                Seeking Series A Investment
+            </div>
+            <h1>The Future of Healthcare <em>Revenue Capture</em></h1>
+            <p class="hero-subtitle">
+                We're building an enterprise-grade, AI-powered charge capture platform that will transform how healthcare providers capture revenue. Multi-tenant SaaS with deep EHR integrations for Meditech and Cerner.
+            </p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-value">$4.2B</div>
+                    <div class="stat-label">Market Opportunity</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">13-15x</div>
+                    <div class="stat-label">Customer ROI</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">$30K</div>
+                    <div class="stat-label">Revenue/Physician/Year</div>
+                </div>
+            </div>
+            <div class="hero-ctas">
+                <a href="#investment" class="btn-primary">
+                    View Investment Deck
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="#solution" class="btn-secondary">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="dashboard-preview">
+                <div class="dashboard-header">
+                    <div class="dashboard-title">Provider Dashboard — Real-time Analytics</div>
+                    <div class="dashboard-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="dashboard-metrics">
+                    <div class="metric-card">
+                        <div class="metric-card-label">Charges Today</div>
+                        <div class="metric-card-value">147</div>
+                        <div class="metric-card-change">↑ 12% vs avg</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-card-label">Revenue MTD</div>
+                        <div class="metric-card-value">$847K</div>
+                        <div class="metric-card-change">↑ 8% vs target</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-card-label">Capture Rate</div>
+                        <div class="metric-card-value">98.4%</div>
+                        <div class="metric-card-change">↑ 3.2% improved</div>
+                    </div>
+                </div>
+                <div class="dashboard-chart">
+                    <div class="chart-bars">
+                        <div class="chart-bar"></div>
+                        <div class="chart-bar"></div>
+                        <div class="chart-bar"></div>
+                        <div class="chart-bar"></div>
+                        <div class="chart-bar"></div>
+                        <div class="chart-bar"></div>
+                        <div class="chart-bar"></div>
+                        <div class="chart-bar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem" id="problem">
+        <div class="section-header">
+            <div class="section-label">The Problem</div>
+            <h2 class="section-title">Healthcare Revenue Leakage is Epidemic</h2>
+            <p class="section-subtitle">
+                Hospitals and physician groups lose billions annually to missed charges, coding errors, and inefficient workflows. The current solutions are outdated and fragmented.
+            </p>
+        </div>
+        <div class="problem-grid">
+            <div class="problem-card">
+                <div class="problem-icon">💸</div>
+                <h3>Revenue Leakage</h3>
+                <p>Physicians forget to capture charges during busy shifts. Paper-based workflows lead to lost superbills and delayed billing cycles.</p>
+                <div class="problem-stat">
+                    <div class="problem-stat-value">$125B</div>
+                    <div class="problem-stat-label">Annual revenue lost to missed charges</div>
+                </div>
+            </div>
+            <div class="problem-card">
+                <div class="problem-icon">⚠️</div>
+                <h3>Coding Errors</h3>
+                <p>Complex CPT/ICD-10 coding requirements result in under-coding, over-coding, and compliance risks that threaten practice viability.</p>
+                <div class="problem-stat">
+                    <div class="problem-stat-value">30%</div>
+                    <div class="problem-stat-label">Claims with coding errors</div>
+                </div>
+            </div>
+            <div class="problem-card">
+                <div class="problem-icon">🔌</div>
+                <h3>EHR Fragmentation</h3>
+                <p>Hospitals use different EHR systems (Epic, Cerner, Meditech) with no unified charge capture solution that works across all platforms.</p>
+                <div class="problem-stat">
+                    <div class="problem-stat-value">200+</div>
+                    <div class="problem-stat-label">Different EHR systems in US hospitals</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Section -->
+    <section class="market" id="market">
+        <div class="section-header">
+            <div class="section-label">Market Opportunity</div>
+            <h2 class="section-title">A Massive, Growing Market</h2>
+        </div>
+        <div class="market-content">
+            <div class="market-visual">
+                <div class="market-circle">
+                    <div class="market-center">
+                        <div class="market-center-value">$4.2B</div>
+                        <div class="market-center-label">TAM by 2028</div>
+                    </div>
+                </div>
+                <div class="market-legend">
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: var(--emerald)"></div>
+                        <div class="legend-text">Charge Capture (32%)</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: var(--gold)"></div>
+                        <div class="legend-text">RCM Analytics (18%)</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: var(--navy-light)"></div>
+                        <div class="legend-text">Adjacent Markets (50%)</div>
+                    </div>
+                </div>
+            </div>
+            <div class="market-text">
+                <h3>Why Now is the Perfect Time</h3>
+                <p>
+                    The healthcare revenue cycle management market is undergoing rapid transformation. Legacy systems are failing, and hospitals desperately need modern, cloud-native solutions.
+                </p>
+                <div class="market-highlights">
+                    <div class="highlight">
+                        <div class="highlight-icon">✓</div>
+                        <div class="highlight-text">
+                            <strong>70% of large health systems</strong> use charge capture software — market validated
+                        </div>
+                    </div>
+                    <div class="highlight">
+                        <div class="highlight-icon">✓</div>
+                        <div class="highlight-text">
+                            <strong>Meditech + Cerner = 32% market share</strong> — our initial integration targets
+                        </div>
+                    </div>
+                    <div class="highlight">
+                        <div class="highlight-icon">✓</div>
+                        <div class="highlight-text">
+                            <strong>Market leader acquired for $75M ARR</strong> — clear exit potential
+                        </div>
+                    </div>
+                    <div class="highlight">
+                        <div class="highlight-icon">✓</div>
+                        <div class="highlight-text">
+                            <strong>15% CAGR through 2028</strong> — sustained growth trajectory
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution" id="solution">
+        <div class="section-header">
+            <div class="section-label">Our Solution</div>
+            <h2 class="section-title">MedCapture AI Platform</h2>
+            <p class="section-subtitle">
+                A complete, enterprise-grade charge capture platform built from the ground up for the modern healthcare ecosystem.
+            </p>
+        </div>
+        <div class="solution-grid">
+            <div class="solution-card">
+                <div class="solution-number">01</div>
+                <div class="solution-icon">🤖</div>
+                <h3>AI-Powered Charge Capture</h3>
+                <p>Machine learning algorithms scan clinical notes and recommend optimal CPT/ICD-10 codes, reducing missed charges by up to 40%.</p>
+                <div class="solution-features">
+                    <span class="solution-feature">NLP Processing</span>
+                    <span class="solution-feature">Code Suggestions</span>
+                    <span class="solution-feature">Compliance Checks</span>
+                </div>
+            </div>
+            <div class="solution-card">
+                <div class="solution-number">02</div>
+                <div class="solution-icon">🏥</div>
+                <h3>Deep EHR Integration</h3>
+                <p>Native integrations with Meditech (HL7/DR) and Cerner (FHIR R4) for real-time patient census and seamless charge posting.</p>
+                <div class="solution-features">
+                    <span class="solution-feature">Meditech HL7</span>
+                    <span class="solution-feature">Cerner FHIR</span>
+                    <span class="solution-feature">Epic Ready</span>
+                </div>
+            </div>
+            <div class="solution-card">
+                <div class="solution-number">03</div>
+                <div class="solution-icon">📱</div>
+                <h3>Mobile-First Design</h3>
+                <p>Native iOS/Android apps with offline support, biometric auth, and intuitive workflows designed by physicians for physicians.</p>
+                <div class="solution-features">
+                    <span class="solution-feature">Offline Mode</span>
+                    <span class="solution-feature">Biometric Auth</span>
+                    <span class="solution-feature">Touch Optimized</span>
+                </div>
+            </div>
+            <div class="solution-card">
+                <div class="solution-number">04</div>
+                <div class="solution-icon">📊</div>
+                <h3>Real-Time Analytics</h3>
+                <p>Comprehensive dashboards for RVU tracking, charge lag analysis, and provider productivity with actionable insights.</p>
+                <div class="solution-features">
+                    <span class="solution-feature">Live Dashboards</span>
+                    <span class="solution-feature">Custom Reports</span>
+                    <span class="solution-feature">Benchmarking</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section class="technology" id="technology">
+        <div class="section-header">
+            <div class="section-label">Technology</div>
+            <h2 class="section-title">Enterprise-Grade Architecture</h2>
+            <p class="section-subtitle">
+                Built for scale, security, and compliance from day one. Our microservices architecture supports multi-tenant deployments with complete data isolation.
+            </p>
+        </div>
+        <div class="tech-stack">
+            <div class="tech-category">
+                <div class="tech-category-title">Frontend</div>
+                <div class="tech-items">
+                    <div class="tech-item"><div class="tech-item-dot"></div>React Native (Mobile)</div>
+                    <div class="tech-item"><div class="tech-item-dot"></div>Next.js 14 (Web)</div>
+                    <div class="tech-item"><div class="tech-item-dot"></div>TypeScript</div>
+                    <div class="tech-item"><div class="tech-item-dot"></div>TailwindCSS</div>
+                </div>
+            </div>
+            <div class="tech-category">
+                <div class="tech-category-title">Backend</div>
+                <div class="tech-items">
+                    <div class="tech-item"><div class="tech-item-dot"></div>Go (Golang)</div>
+                    <div class="tech-item"><div class="tech-item-dot"></div>Python (ML/AI)</div>
+                    <div class="tech-item"><div class="tech-item-dot"></div>gRPC / REST APIs</div>
+                    <div class="tech-item"><div class="tech-item-dot"></div>Apache Kafka</div>
+                </div>
+            </div>
+            <div class="tech-category">
+                <div class="tech-category-title">Data Layer</div>
+                <div class="tech-items">
+                    <div class="tech-item"><div class="tech-item-dot"></div>PostgreSQL (RLS)</div>
+                    <div class="tech-item"><div class="tech-item-dot"></div>Redis Cluster</div>
+                    <div class="tech-item"><div class="tech-item-dot"></div>Elasticsearch</div>
+                    <div class="tech-item"><div class="tech-item-dot"></div>TimescaleDB</div>
+                </div>
+            </div>
+            <div class="tech-category">
+                <div class="tech-category-title">Infrastructure</div>
+                <div class="tech-items">
+                    <div class="tech-item"><div class="tech-item-dot"></div>AWS (HIPAA)</div>
+                    <div class="tech-item"><div class="tech-item-dot"></div>Kubernetes (EKS)</div>
+                    <div class="tech-item"><div class="tech-item-dot"></div>Mirth Connect</div>
+                    <div class="tech-item"><div class="tech-item-dot"></div>HAPI FHIR</div>
+                </div>
+            </div>
+        </div>
+        <div class="architecture-diagram">
+            <h3>Multi-Tenant SaaS Architecture</h3>
+            <div class="arch-layers">
+                <div class="arch-layer">
+                    <div class="arch-layer-label">Clients</div>
+                    <div class="arch-layer-boxes">
+                        <div class="arch-box">iOS App</div>
+                        <div class="arch-box">Android App</div>
+                        <div class="arch-box">Web Portal</div>
+                        <div class="arch-box">Admin Dashboard</div>
+                    </div>
+                </div>
+                <div class="arch-layer">
+                    <div class="arch-layer-label">Gateway</div>
+                    <div class="arch-layer-boxes">
+                        <div class="arch-box">API Gateway + WAF</div>
+                        <div class="arch-box">OAuth 2.0 / SAML SSO</div>
+                        <div class="arch-box">SMART on FHIR</div>
+                    </div>
+                </div>
+                <div class="arch-layer">
+                    <div class="arch-layer-label">Services</div>
+                    <div class="arch-layer-boxes">
+                        <div class="arch-box">Patient Service</div>
+                        <div class="arch-box">Encounter Service</div>
+                        <div class="arch-box highlight-box">Charge Service</div>
+                        <div class="arch-box">Billing Service</div>
+                    </div>
+                </div>
+                <div class="arch-layer">
+                    <div class="arch-layer-label">Integration</div>
+                    <div class="arch-layer-boxes">
+                        <div class="arch-box highlight-box">Meditech Adapter</div>
+                        <div class="arch-box highlight-box">Cerner Adapter</div>
+                        <div class="arch-box">HL7/FHIR Router</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competitive Section -->
+    <section class="competitive" id="competitive">
+        <div class="section-header">
+            <div class="section-label">Competitive Advantage</div>
+            <h2 class="section-title">Why We Win</h2>
+            <p class="section-subtitle">
+                Our platform combines modern technology with deep healthcare expertise to deliver capabilities that legacy vendors cannot match.
+            </p>
+        </div>
+        <div class="comparison-table">
+            <div class="table-header">
+                <div class="table-header-cell">Feature</div>
+                <div class="table-header-cell our-product">MedCapture AI</div>
+                <div class="table-header-cell">Ingenious Med</div>
+                <div class="table-header-cell">Others</div>
+            </div>
+            <div class="table-row">
+                <div class="table-cell">AI-Powered Code Suggestions</div>
+                <div class="table-cell our-product"><span class="check">✓</span></div>
+                <div class="table-cell"><span class="partial">Basic</span></div>
+                <div class="table-cell"><span class="cross">✗</span></div>
+            </div>
+            <div class="table-row">
+                <div class="table-cell">Native Meditech Integration</div>
+                <div class="table-cell our-product"><span class="check">✓</span></div>
+                <div class="table-cell"><span class="cross">✗</span></div>
+                <div class="table-cell"><span class="partial">Limited</span></div>
+            </div>
+            <div class="table-row">
+                <div class="table-cell">Cerner FHIR R4 Support</div>
+                <div class="table-cell our-product"><span class="check">✓</span></div>
+                <div class="table-cell"><span class="check">✓</span></div>
+                <div class="table-cell"><span class="cross">✗</span></div>
+            </div>
+            <div class="table-row">
+                <div class="table-cell">True Multi-Tenant SaaS</div>
+                <div class="table-cell our-product"><span class="check">✓</span></div>
+                <div class="table-cell"><span class="partial">Partial</span></div>
+                <div class="table-cell"><span class="cross">✗</span></div>
+            </div>
+            <div class="table-row">
+                <div class="table-cell">Offline Mobile Support</div>
+                <div class="table-cell our-product"><span class="check">✓</span></div>
+                <div class="table-cell"><span class="check">✓</span></div>
+                <div class="table-cell"><span class="partial">Limited</span></div>
+            </div>
+            <div class="table-row">
+                <div class="table-cell">Real-Time Analytics</div>
+                <div class="table-cell our-product"><span class="check">✓</span></div>
+                <div class="table-cell"><span class="check">✓</span></div>
+                <div class="table-cell"><span class="partial">Basic</span></div>
+            </div>
+            <div class="table-row">
+                <div class="table-cell">Modern API-First Architecture</div>
+                <div class="table-cell our-product"><span class="check">✓</span></div>
+                <div class="table-cell"><span class="cross">✗</span></div>
+                <div class="table-cell"><span class="cross">✗</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Section -->
+    <section class="investment" id="investment">
+        <div class="section-header">
+            <div class="section-label">Investment Opportunity</div>
+            <h2 class="section-title">Join Us in Transforming Healthcare Revenue</h2>
+        </div>
+        <div class="investment-content">
+            <div class="investment-ask">
+                <h3>Series A Funding Round</h3>
+                <div class="investment-amount">$4-6M</div>
+                <div class="investment-breakdown">
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Engineering Team (60%)</span>
+                        <span class="breakdown-value">$2.4-3.6M</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Infrastructure & Compliance (20%)</span>
+                        <span class="breakdown-value">$800K-1.2M</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Sales & Marketing (15%)</span>
+                        <span class="breakdown-value">$600K-900K</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Operations (5%)</span>
+                        <span class="breakdown-value">$200K-300K</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline">
+                <h3>18-Month Roadmap</h3>
+                <div class="timeline-item">
+                    <div class="timeline-dot">1</div>
+                    <div class="timeline-content">
+                        <h4>Phase 1: MVP</h4>
+                        <p>Core charge capture, single-tenant, Cerner FHIR integration, web app</p>
+                        <div class="timeline-duration">Months 1-4</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot">2</div>
+                    <div class="timeline-content">
+                        <h4>Phase 2: Multi-Tenant + Meditech</h4>
+                        <p>Full multi-tenancy, Meditech HL7 integration, native mobile apps</p>
+                        <div class="timeline-duration">Months 5-8</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot">3</div>
+                    <div class="timeline-content">
+                        <h4>Phase 3: AI & Analytics</h4>
+                        <p>ML-powered coding, real-time dashboards, MIPS tracking</p>
+                        <div class="timeline-duration">Months 9-12</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot">4</div>
+                    <div class="timeline-content">
+                        <h4>Phase 4: Enterprise Scale</h4>
+                        <p>Epic integration, SOC 2 / HITRUST certification, enterprise features</p>
+                        <div class="timeline-duration">Months 13-18</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <div class="section-header">
+            <div class="section-label">Why We Can Build This</div>
+            <h2 class="section-title">Deep Domain Expertise</h2>
+        </div>
+        <div class="team-intro">
+            <p>
+                Our team combines hands-on healthcare technology experience with proven enterprise software engineering skills. We've built healthcare systems before — and we know exactly what it takes to succeed.
+            </p>
+        </div>
+        <div class="capabilities">
+            <div class="capability">
+                <div class="capability-icon">🏥</div>
+                <h4>Healthcare IT</h4>
+                <p>Direct experience building clinical systems, EHR integrations, and healthcare analytics platforms</p>
+            </div>
+            <div class="capability">
+                <div class="capability-icon">🔧</div>
+                <h4>Full-Stack Development</h4>
+                <p>Expert-level proficiency in React, Node.js, Python, Go, and modern cloud architectures</p>
+            </div>
+            <div class="capability">
+                <div class="capability-icon">🤖</div>
+                <h4>Machine Learning</h4>
+                <p>Production ML systems including NLP, computer vision, and healthcare-specific AI models</p>
+            </div>
+            <div class="capability">
+                <div class="capability-icon">☁️</div>
+                <h4>Cloud & Security</h4>
+                <p>AWS/Azure expertise with HIPAA compliance, encryption, and enterprise security standards</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="contact">
+        <div class="cta-content">
+            <h2>Let's Build the Future of Healthcare Revenue Together</h2>
+            <p>
+                We have the vision, the technical expertise, and the market knowledge to disrupt a $4B+ industry. 
+                Schedule a meeting to discuss how you can be part of this opportunity.
+            </p>
+            <div class="cta-buttons">
+                <a href="/cdn-cgi/l/email-protection#b0d9dec6d5c3c4f0ddd5d4d3d1c0c4c5c2d59ed1d9" class="btn-primary">
+                    Schedule Investor Meeting
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="#" class="btn-secondary">Download Full Deck (PDF)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-text">
+                © 2025 MedCapture AI. All rights reserved. | Confidential Investment Materials
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Smooth reveal animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.problem-card, .solution-card, .tech-category, .capability, .timeline-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(10, 22, 40,
